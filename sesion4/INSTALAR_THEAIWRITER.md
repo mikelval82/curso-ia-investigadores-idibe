@@ -56,6 +56,16 @@ claude plugin marketplace add mikelval82/TheAiWriter
 claude plugin install theaiwriter@theaiwriter
 ```
 
+Aprovecha para instalar también el radar de convocatorias, que usarás en la parte D de la práctica:
+
+```text
+/plugin marketplace add mikelval82/hero-skills
+```
+
+```text
+/plugin install radar-convocatorias@hero
+```
+
 Cierra Claude del todo y vuelve a abrirlo.
 
 ## 3. Comprueba

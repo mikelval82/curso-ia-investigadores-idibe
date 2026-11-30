@@ -29,6 +29,8 @@ Aquí está el material de las prácticas. Trabajas con tu propia pregunta y tu 
 
 [grilling](skills/README.md): te interroga sobre un plan hasta aclararlo. Puedes modificarla.
 
+[radar-convocatorias](https://github.com/mikelval82/hero-skills): busca convocatorias para tu perfil y comprueba los plazos en la página oficial. Se instala como plugin; la [ficha de la sesión 4](sesion4/ficha-radar.md) explica cómo.
+
 ## Licencia
 
 Los textos se pueden reutilizar citando la autoría ([CC BY 4.0](LICENSE)). El programa de la sesión 3 es [MIT](LICENSE-CODIGO). Las skills y los materiales de terceros conservan la suya.
