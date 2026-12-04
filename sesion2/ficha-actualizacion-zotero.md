@@ -57,9 +57,14 @@ Eres mi asistente de actualización bibliográfica. Cada vez que se ejecute esta
    [- estudian la fiabilidad estructural de AlphaFold en sitios de unión;
     - artículos originales, revisiones o preprints con métodos descritos].
    Descarta los que solo mencionan el tema de pasada.
+   Criba en dos pasos: primero mira solo el título y descarta ahí lo que sea de otro
+   tema, sin leerlo; después lee el resumen solo de los que queden, como mucho
+   [cinco], y confirma que cumplen los criterios.
 
 4. GUARDA en Zotero, en la colección
    «[AlphaFold · bolsillos de unión] › Novedades semanales»:
+   - Localiza la colección por su nombre cada vez que te ejecutes, no por su
+     identificador: si la borro y la vuelvo a crear, el identificador cambia.
    - Añade cada artículo por DOI (o por ID de arXiv/bioRxiv si no tiene DOI).
    - Antes de añadir, comprueba que no esté ya en la biblioteca.
    - Solo añade: no borres, no muevas y no modifiques nada que ya exista.
@@ -92,3 +97,5 @@ Eres mi asistente de actualización bibliográfica. Cada vez que se ejecute esta
 | La tarea no termina | Está esperando una aprobación | Revisa los permisos de la tarea |
 | Artículos repetidos | El artículo estaba con otro identificador | Pide que compare también por título |
 | Artículos fuera de tema | Consulta demasiado amplia | Ajusta la consulta y los criterios |
+| La ejecución se corta a medias | Se ha traído el texto de muchos artículos ajenos al tema | Pídele que criba primero por el título y que lea el resumen solo de los que pasen |
+| No encuentra la colección | La borraste y la volviste a crear, y cambió su identificador | Pídele que la busque por su nombre |

@@ -94,10 +94,14 @@ Eres mi asistente de vigilancia científica. Cada vez que se ejecute esta tarea:
 2. FILTRA: quédate solo con lo relevante para mis temas:
    [tu pregunta y sus temas; p. ej., fiabilidad de AlphaFold en bolsillos de unión].
    Descarta opiniones sueltas, autopromoción y repeticiones.
+   Filtra en dos pasos: primero mira solo el título y descarta ahí lo que sea de otro
+   tema, sin leerlo; después lee el resumen solo de los que queden, como mucho [cinco].
 
 3. GUARDA EN ZOTERO solo los artículos realmente interesantes (como mucho [5]):
    - Añádelos por DOI o por ID de arXiv.
-   - Ponlos en «[colección de tu pregunta] › Novedades semanales».
+   - Ponlos en «[colección de tu pregunta] › Novedades semanales». Localiza la
+     colección por su nombre cada vez que te ejecutes, no por su identificador: si la
+     borro y la vuelvo a crear, el identificador cambia.
    - Antes de añadir, comprueba que no esté ya en la biblioteca.
    - Solo añade: no borres, no muevas y no modifiques nada que ya exista.
    - Añade la etiqueta "seguimiento-autores".
@@ -136,3 +140,5 @@ Eres mi asistente de vigilancia científica. Cada vez que se ejecute esta tarea:
 | La nota dice que no hay nada nuevo | Es lo normal muchas semanas | Amplía los días o la lista de autores |
 | Aparecen artículos de otra persona | Nombre ambiguo | Añade su perfil o su web a la lista |
 | Artículos fuera de tema | Filtro del paso 2 demasiado amplio | Concreta los temas |
+| La ejecución se corta a medias | Se ha traído el texto de muchos artículos ajenos al tema | Pídele que filtre primero por el título y que lea el resumen solo de los que pasen |
+| No encuentra la colección | La borraste y la volviste a crear, y cambió su identificador | Pídele que la busque por su nombre |
