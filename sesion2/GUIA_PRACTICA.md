@@ -140,6 +140,8 @@ Sigue los cinco pasos de la ficha [refinar tu pregunta](ficha-refinar-pregunta.m
 
 Si no te da tiempo, haz en clase los pasos 1 y 2 y termina en casa, **después de leer** tus artículos obligatorios.
 
+**Para repetirlo en otra conversación:** el [prompt para refinar la pregunta](prompt-refinar-pregunta.md) junta los cinco pasos en un solo texto. Después, el [prompt de diseño experimental](prompt-diseno-experimental.md) convierte la pregunta revisada en un diseño de estudio.
+
 ---
 
 ## Qué entregas
