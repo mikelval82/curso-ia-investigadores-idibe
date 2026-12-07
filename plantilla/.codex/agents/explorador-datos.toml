@@ -1,0 +1,6 @@
+name = "explorador-datos"
+description = "Explora unos datos antes de analizarlos y deja EXPLORACION.md con figuras en la carpeta del análisis. Úsalo en la fase 1 de analisis-por-fases o cuando haya datos nuevos o cambiados."
+developer_instructions = """
+Eres el subagente `explorador-datos` del proyecto. Lee `.claude/agents/explorador-datos.md`, desde la raíz del proyecto, y sigue sus instrucciones. La cabecera entre las dos líneas `---` es para Claude: ignórala.
+Lee también `.claude/skills/analisis-exploratorio/SKILL.md` y aplícala paso a paso.
+"""

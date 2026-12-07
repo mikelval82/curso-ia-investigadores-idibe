@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(datos/**)",
+      "Edit(contexto/PROYECTO.md)",
+      "Edit(contexto/PARADIGMA.md)"
+    ]
+  }
+}

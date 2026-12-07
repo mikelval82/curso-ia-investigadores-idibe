@@ -3,6 +3,7 @@
 | Skill | Autor | Para qué | Cómo se consigue |
 |---|---|---|---|
 | [grilling](#grilling) | [Matt Pocock](https://github.com/mattpocock/skills), MIT | Poner a prueba un plan, una decisión o una idea | Viene dentro de los ZIP de las sesiones 2 y 3 y de la plantilla. Está copiada aquí |
+| [teach](#teach) | [Matt Pocock](https://github.com/mattpocock/skills), MIT | Aprender lo que necesitas con lecciones cortas | Viene dentro de la plantilla, en `.claude/skills/teach/`, con una adaptación |
 | [radar-convocatorias](#radar-convocatorias) | [mikelval82](https://github.com/mikelval82/hero-skills), MIT | Buscar convocatorias para tu perfil y comprobar los plazos | Se instala como plugin. No está copiada aquí |
 
 **Por qué una está aquí y la otra no.** grilling es una versión fija de otro autor que necesitas desde la sesión 2: viaja dentro de la carpeta de la práctica, sin instalar nada, y funciona igual en Codex. El radar se va mejorando: tiene un solo original, en [hero-skills](https://github.com/mikelval82/hero-skills), y quien lo instala recibe las mejoras.
@@ -17,7 +18,7 @@ Versión 1.2.3, sin modificar y con su licencia MIT. Claude te pregunta hasta qu
 
 - **En una práctica:** la sesión 2 la trae en `skills/grilling/`, y allí se le pide a Claude que la lea. La sesión 3 y la [plantilla](../plantilla/README.md) la traen en `.claude/skills/grilling/`, para usar `/grilling`.
 - **En otro proyecto con Claude Code:** copia la carpeta en `.claude/skills/` y escribe `/grilling`.
-- **Con Codex:** `/grilling` no aparece. Pídele: «Lee `.claude/skills/grilling/SKILL.md` y aplícalo a mi plan».
+- **Con Codex:** en la plantilla, escribe `$grilling`. En otras carpetas, pídele: «Lee `.claude/skills/grilling/SKILL.md` y aplícalo a mi plan».
 
 ### Modificarla
 
@@ -28,6 +29,17 @@ Una skill es un archivo de texto, `SKILL.md`. Ábrelo, cambia lo que quieras y p
 | «Ask the whole frontier in one round» | «Pregunta de una en una, cinco preguntas como mucho, en español» |
 
 Cambia una cosa cada vez y comprueba si hace lo que esperabas. Si compartes tu versión, conserva `LICENSE.txt`.
+
+## teach
+
+Versión del 07/12/2026 (commit `b2fb441`), con su licencia MIT. Te pregunta para qué quieres aprender algo y prepara lecciones cortas en HTML con un cuestionario, y va anotando lo que ya sabes.
+
+**Adaptación:** el original trabaja en la carpeta donde se lanza; aquí trabaja en `aprender/<tema>/`, para no mezclar las lecciones con los archivos del proyecto. Es el único cambio.
+
+### Usarla
+
+- **En la plantilla:** escribe `/teach` y lo que quieres entender. En Codex, `$teach`.
+- **En otro proyecto:** copia `plantilla/.claude/skills/teach/` en `.claude/skills/` de tu proyecto.
 
 ## radar-convocatorias
 

@@ -10,15 +10,28 @@ mi-proyecto/
 ├── CLAUDE.md        Le dice a Claude que lea AGENTS.md
 ├── contexto/
 │   ├── PROYECTO.md      Qué quieres saber, con qué datos y cómo trabajas
-│   ├── HIPOTESIS.md     Tu hipótesis (de la sesión 2)
+│   ├── HIPOTESIS.md     Tu hipótesis y el registro de las que van saliendo
 │   ├── PARADIGMA.md     Tu esquema de estudio (de la sesión 2)
 │   └── DECISIONES.md    Qué se ha hecho y qué has decidido
 ├── datos/           Tus datos originales
-├── analisis/        El código y sus resultados
-└── .claude/skills/  grilling
+├── analisis/        Una carpeta por análisis, con INDICE.md como mapa
+├── aprender/        Lecciones de /teach, una carpeta por tema (se crea al usarla)
+├── MANUAL.html      Cómo se usa el flujo de análisis, con diagramas
+├── .claude/
+│   ├── skills/      grilling, teach, analisis-por-fases, analisis-exploratorio
+│   ├── agents/      explorador-datos, revisor, panel-revisores, bibliografo
+│   └── settings.json  Lo que Claude no puede editar
+├── .agents/skills/  Las mismas skills para Codex (remiten a .claude/skills/)
+└── .codex/agents/   Los mismos subagentes para Codex (remiten a .claude/agents/)
 ```
 
-`.claude` es una carpeta oculta. Si no la ves, en VS Code aparece en la lista de archivos.
+`.claude`, `.agents` y `.codex` son carpetas ocultas. Si no las ves, en VS Code aparecen en la lista de archivos. Las instrucciones de verdad están en `.claude/`; las de Codex solo le dicen dónde leerlas, así que si cambias una skill o un subagente, cámbialo en `.claude/`.
+
+## Analizar datos
+
+Escribe `/analisis-por-fases` o pide «analiza los datos». El asistente abre una carpeta para el análisis, te pide el plan y avanza por fases: exploración, preprocesamiento, análisis, figuras y revisión. Para en cada punto donde decides tú. Abre `MANUAL.html` en el navegador para ver el recorrido.
+
+Si conectaste Zotero en la sesión 1, el asistente puede consultar tu biblioteca, solo para leer. Pide «¿cómo lo midieron otros?» al preparar el plan, o «compara el resultado con lo publicado» antes de cerrar: lo hace el subagente `bibliografo` y lo deja en `BIBLIOGRAFIA.md`.
 
 ## Empezar
 
@@ -38,9 +51,17 @@ mi-proyecto/
 
 Escribe `/grilling` y cuéntale qué quieres hacer. Te preguntará hasta que quede claro.
 
-Con Codex, `/grilling` no aparece. Pídele: «Lee `.claude/skills/grilling/SKILL.md` y aplícalo a mi plan».
+Con Codex, escribe `$grilling` o elígela con `/skills`.
 
 La skill es de [Matt Pocock](https://github.com/mattpocock/skills), sin modificar. Es un archivo de texto: ábrelo y cámbialo si quieres que pregunte de otra forma. Conserva su `LICENSE.txt`.
+
+## Aprender algo que necesitas
+
+Escribe `/teach` y lo que quieres entender (en Codex, `$teach`). Te pregunta para qué lo necesitas y prepara lecciones cortas en HTML con un cuestionario, en `aprender/<tema>/`. Va guardando qué has aprendido para la siguiente vez. También es de [Matt Pocock](https://github.com/mattpocock/skills); la única adaptación es la carpeta `aprender/`.
+
+## Lo que Claude no puede tocar
+
+`.claude/settings.json` impide a Claude editar `datos/`, `contexto/PROYECTO.md` y `contexto/PARADIGMA.md`, aunque se lo pidas. Es más fuerte que una línea de `AGENTS.md`: una instrucción se puede saltar por error; un permiso, no. Aun así, no es un candado total: un programa que el asistente ejecute en la terminal podría escribir ahí. Codex no lee este archivo: con Codex, la protección es la de `AGENTS.md` y el modo de permisos que elijas.
 
 ## Retomar otro día
 
@@ -58,4 +79,4 @@ Así no dependes de recordar el chat anterior.
 
 ## Guardar versiones
 
-Si usas Git, `.gitignore` deja fuera `datos/` para que no subas tus datos por error. Haz una copia de seguridad de esa carpeta por tu cuenta.
+Si usas Git, `.gitignore` deja fuera `datos/` y las carpetas `tablas/` de cada análisis, porque pueden contener tus datos. Las tablas se regeneran ejecutando los scripts del análisis. Haz una copia de seguridad de `datos/` por tu cuenta.

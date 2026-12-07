@@ -6,3 +6,6 @@ __pycache__/
 # Los datos no se suben a GitHub salvo que lo decidas
 datos/*
 !datos/LEEME.md
+
+# Las tablas que generan los análisis pueden contener tus datos: se regeneran con los scripts
+analisis/*/tablas/

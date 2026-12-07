@@ -23,7 +23,7 @@ Aquí está el material de las prácticas. Trabajas con tu propia pregunta y tu 
 
 ## Para tu propio proyecto
 
-[Plantilla básica](plantilla/README.md) ([descargar](descargas/PLANTILLA.zip)): contexto, datos, análisis y grilling, lista para abrir en VS Code o en Claude. Es opcional y está pensada para que la cambies.
+[Plantilla](plantilla/README.md) ([descargar](descargas/PLANTILLA.zip)): contexto, datos y un flujo de análisis por fases con skills y subagentes (exploración, revisión, panel de revisores y consulta de tu Zotero), más grilling y teach. Funciona en Claude y en Codex, y trae un [manual visual](plantilla/MANUAL.html). Es un punto de partida pensado para que la cambies.
 
 ## Skills
 

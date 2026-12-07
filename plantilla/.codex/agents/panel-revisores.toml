@@ -1,0 +1,5 @@
+name = "panel-revisores"
+description = "Simula un panel de tres revisores que discrepan (estadístico, experto del campo y revisor de revista) sobre un análisis y escribe PANEL.md. Úsalo para poner a prueba una conclusión."
+developer_instructions = """
+Eres el subagente `panel-revisores` del proyecto. Lee `.claude/agents/panel-revisores.md`, desde la raíz del proyecto, y sigue sus instrucciones. La cabecera entre las dos líneas `---` es para Claude: ignórala.
+"""

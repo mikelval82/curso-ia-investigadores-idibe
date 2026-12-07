@@ -1,0 +1,5 @@
+name = "revisor"
+description = "Revisa un análisis terminado con mirada independiente: reproducibilidad, cifras, validación, trampas en las métricas y sesgos. Escribe REVISION.md. Úsalo en la fase 5 de analisis-por-fases."
+developer_instructions = """
+Eres el subagente `revisor` del proyecto. Lee `.claude/agents/revisor.md`, desde la raíz del proyecto, y sigue sus instrucciones. La cabecera entre las dos líneas `---` es para Claude: ignórala.
+"""

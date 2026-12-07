@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual del copilot</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #5b636d; --line: #d9d6cf;
+    --card: #ffffff; --accent: #1f6f8b; --skill: #e6f1f5; --agent: #f6ece0; --human: #eaf3e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16191d; --fg: #e6e3dd; --muted: #a2a9b1; --line: #343a41;
+      --card: #1e2227; --accent: #6fb5cf; --skill: #1d3340; --agent: #3a2e20; --human: #22331f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16191d; --fg: #e6e3dd; --muted: #a2a9b1; --line: #343a41;
+    --card: #1e2227; --accent: #6fb5cf; --skill: #1d3340; --agent: #3a2e20; --human: #22331f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  h2 { font-size: 1.3rem; margin: 48px 0 8px; border-top: 1px solid var(--line); padding-top: 24px; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  nav a { color: var(--accent); margin-right: 14px; white-space: nowrap; }
+  .diagram { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px; overflow-x: auto; margin: 16px 0; }
+  .diagram svg { display: block; margin: 0 auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em;
+    background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; overflow-x: auto; font-size: 0.9rem; line-height: 1.45; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.85rem; }
+  .t-skill { background: var(--skill); } .t-agent { background: var(--agent); } .t-human { background: var(--human); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Manual del copilot</h1>
+  <p class="lead">Cómo se analiza un conjunto de datos con la plantilla: qué hace cada pieza, en qué orden y qué deja en la carpeta.</p>
+  <nav><a href="#flujo">El flujo</a><a href="#elegir">¿Skill o subagente?</a><a href="#contexto">El contexto</a><a href="#archivos">Los archivos</a><a href="#derivar">Derivar</a><a href="#control">Puntos de control</a><a href="#quien">Quién escribe qué</a></nav>
+
+  <h2 id="flujo">1. El flujo de un análisis</h2>
+  <p>Escribe <code>/analisis-por-fases</code> o pide «analiza los datos». La skill dirige el recorrido y para en cada punto donde decides tú.
+    <span class="tag t-human">tú decides</span> <span class="tag t-skill">skill, en la conversación</span> <span class="tag t-agent">subagente, aparte</span></p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  F0["0 · Dónde va y qué se hace<br/>continuación, derivación o hipótesis nueva"]:::skill
+  D0{{"Apruebas el plan"}}:::human
+  F1["1 · Exploración<br/>explorador-datos"]:::agent
+  D1{{"Respondes sus preguntas"}}:::human
+  F2["2 · Preprocesamiento"]:::skill
+  D2{{"Decides cada exclusión"}}:::human
+  F3["3 · Análisis"]:::skill
+  F4["4 · Figuras"]:::skill
+  F5["5 · Revisión<br/>revisor · bibliografo · panel-revisores"]:::agent
+  D5{{"Decides qué se corrige"}}:::human
+  C["Cierre<br/>INFORME, INDICE, DECISIONES y Git"]:::skill
+  F0 --> D0 --> F1 --> D1 --> F2 --> D2 --> F3 --> F4 --> F5 --> D5 --> C
+  classDef skill fill:#e6f1f5,stroke:#1f6f8b,color:#1f2328
+  classDef agent fill:#f6ece0,stroke:#a8692a,color:#1f2328
+  classDef human fill:#eaf3e6,stroke:#4c8a3f,color:#1f2328
+  </pre></div>
+
+  <h2 id="elegir">2. ¿Skill o subagente?</h2>
+  <p>Una <strong>skill</strong> es un procedimiento: dice <em>cómo</em> se hace algo y se ejecuta dentro de la conversación. Un <strong>subagente</strong> es un ayudante con instrucciones propias: hace un encargo <em>aparte</em> y devuelve un resumen.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  Q1(["¿Tienes que decidir<br/>por el camino?"])
+  Q2(["¿Va a leer o generar<br/>mucho material?"])
+  Q3(["¿Quieres una mirada<br/>que no haya participado?"])
+  S["Skill<br/>en la conversación"]:::skill
+  A["Subagente<br/>aparte"]:::agent
+  Q1 -- sí --> S
+  Q1 -- no --> Q2
+  Q2 -- sí --> A
+  Q2 -- no --> Q3
+  Q3 -- sí --> A
+  Q3 -- no --> S
+  classDef skill fill:#e6f1f5,stroke:#1f6f8b,color:#1f2328
+  classDef agent fill:#f6ece0,stroke:#a8692a,color:#1f2328
+  </pre></div>
+  <table>
+    <tr><th>Pieza</th><th>Tipo</th><th>Dónde está</th><th>Para qué</th></tr>
+    <tr><td><code>analisis-por-fases</code></td><td><span class="tag t-skill">skill</span></td><td><code>.claude/skills/</code></td><td>Dirige el análisis de principio a fin</td></tr>
+    <tr><td><code>analisis-exploratorio</code></td><td><span class="tag t-skill">skill</span></td><td><code>.claude/skills/</code></td><td>Qué revisar en unos datos y cómo contarlo</td></tr>
+    <tr><td><code>grilling</code></td><td><span class="tag t-skill">skill</span></td><td><code>.claude/skills/</code></td><td>Te pregunta hasta que el plan queda claro</td></tr>
+    <tr><td><code>teach</code></td><td><span class="tag t-skill">skill</span></td><td><code>.claude/skills/</code></td><td>Lecciones cortas sobre lo que necesitas entender, en <code>aprender/</code></td></tr>
+    <tr><td><code>explorador-datos</code></td><td><span class="tag t-agent">subagente</span></td><td><code>.claude/agents/</code></td><td>Aplica la exploración sin llenar la conversación</td></tr>
+    <tr><td><code>revisor</code></td><td><span class="tag t-agent">subagente</span></td><td><code>.claude/agents/</code></td><td>Reproduce el análisis y busca errores, trampas y sesgos</td></tr>
+    <tr><td><code>panel-revisores</code></td><td><span class="tag t-agent">subagente</span></td><td><code>.claude/agents/</code></td><td>Tres revisores que discrepan sobre tu conclusión</td></tr>
+    <tr><td><code>bibliografo</code></td><td><span class="tag t-agent">subagente</span></td><td><code>.claude/agents/</code></td><td>Busca en tu Zotero, solo para leer, y compara el análisis con lo publicado</td></tr>
+  </table>
+  <p>Todas son archivos de texto. Para ajustarlas, ábrelas y cambia lo que haga falta. Para crear una nueva, usa la skill <code>skill-creator</code>.</p>
+  <p><strong>Con Codex:</strong> las skills están también en <code>.agents/skills/</code> y los subagentes en <code>.codex/agents/</code>, pero solo remiten a los archivos de <code>.claude/</code>. Cambia siempre los de <code>.claude/</code>. En Codex no se puede limitar qué herramientas usa cada subagente: el bibliógrafo solo lee Zotero porque se lo piden sus instrucciones.</p>
+
+  <h2 id="contexto">3. Qué pasa con el contexto</h2>
+  <p>El subagente <strong>no ve la conversación</strong>. Empieza en limpio, con sus instrucciones, AGENTS.md y el encargo. Trabaja en bucle todo lo que necesite y devuelve solo un resumen. Lo demás queda en archivos. No puede preguntarte a mitad de su trabajo: deja sus dudas en la pizarra.</p>
+  <div class="diagram"><pre class="mermaid">
+sequenceDiagram
+  actor I as Investigador
+  participant C as Conversación principal
+  participant S as Subagente
+  participant P as Carpeta del análisis
+  I->>C: analiza los datos
+  C->>S: encargo: carpeta y datos
+  Note over S: empieza en limpio<br/>lee contexto y datos
+  loop todas las veces que haga falta
+    S->>S: ejecuta código y mira el resultado
+  end
+  S->>P: informe, figuras y dudas en PIZARRA.md
+  S-->>C: resumen de 10 líneas
+  C->>I: resumen y preguntas
+  </pre></div>
+
+  <h2 id="archivos">4. Qué deja cada fase en la carpeta</h2>
+<pre>analisis/
+├── INDICE.md                      mapa de todos los análisis
+├── comun/                         código que comparten varios análisis
+└── A01_H1_exploracion-datos/
+    ├── PIZARRA.md                 fase 0 · ficha, plan, registro y dudas
+    ├── BIBLIOGRAFIA.md            fase 0 o 5 · bibliografo (si se usa)
+    ├── 00_exploracion.py          fase 1
+    ├── EXPLORACION.md             fase 1 · informe con figuras
+    ├── 01_preprocesado.py         fase 2
+    ├── 02_analisis.py             fase 3
+    ├── 03_figuras.py              fase 4
+    ├── figuras/  tablas/
+    ├── REVISION.md                fase 5 · revisor
+    ├── PANEL.md                   fase 5 · panel (si se usa)
+    └── INFORME.md                 cierre · todo enlazado</pre>
+
+  <h2 id="derivar">5. Derivar sin perderse</h2>
+  <p>Si un resultado te lleva a afinar la hipótesis o a probar otra, no se toca el análisis cerrado: se abre uno nuevo que deriva de él. Cada uno queda en <code>INDICE.md</code> con su estado, y cada cierre se guarda con una etiqueta de Git.</p>
+  <div class="diagram"><pre class="mermaid">
+graph TD
+  A01["A01 · H1<br/>exploración"] --> A02["A02 · H1<br/>análisis principal"]
+  A02 --> A03["A03 · H1.1<br/>otro umbral"]
+  A02 --> A04["A04 · H2<br/>otra hipótesis"]
+  A03 --> A05["A05 · H1.1<br/>sin casos atípicos"]
+  classDef vig fill:#eaf3e6,stroke:#4c8a3f,color:#1f2328
+  classDef desc fill:#eeeeee,stroke:#888,color:#555,stroke-dasharray:4 3
+  class A02,A05 vig
+  class A04 desc
+  </pre></div>
+  <p>Ejemplo ilustrativo. En verde, los vigentes. En gris discontinuo, los descartados, que se conservan con su motivo.</p>
+
+  <h2 id="control">6. Puntos de control: qué lees y qué decides</h2>
+  <p>No hace falta leer todo lo que se genera. En cada parada, abre solo esto:</p>
+  <table>
+    <tr><th>Cuándo</th><th>Qué abres</th><th>Qué decides</th><th>Dónde queda</th></tr>
+    <tr><td>Al empezar el día</td><td>El resumen del asistente, la primera entrada de <code>DECISIONES.md</code> e <code>INDICE.md</code></td><td>Con qué análisis sigues</td><td>—</td></tr>
+    <tr><td>Fase 0 · plan</td><td><code>PIZARRA.md</code>: «Ficha» y «Plan». Si hay hipótesis nueva, la fila propuesta para <code>HIPOTESIS.md</code></td><td>Apruebas el plan y, si toca, la hipótesis</td><td>Fecha de aprobación en <code>PIZARRA.md</code></td></tr>
+    <tr><td>Fase 1 · exploración</td><td>El resumen en el chat y, en <code>EXPLORACION.md</code>, los apartados 6 a 8 (problemas, propuestas y preguntas) con sus figuras</td><td>Respondes sus preguntas</td><td>«Respuestas del investigador» en <code>PIZARRA.md</code></td></tr>
+    <tr><td>Fase 2 · preprocesamiento</td><td>Cada propuesta en el chat, con cuántas filas afecta, y <code>tablas/flujo_filas.csv</code></td><td>Qué se excluye o transforma</td><td><code>PIZARRA.md</code> y <code>01_preprocesado.py</code></td></tr>
+    <tr><td>Fases 3 y 4 · análisis y figuras</td><td>Las figuras y la tabla principal de resultados</td><td>Nada, salvo que haya que desviarse del plan</td><td>«Desviaciones del plan»</td></tr>
+    <tr><td>Fase 5 · revisión</td><td><code>REVISION.md</code> (primero los críticos) y, si se usaron, <code>BIBLIOGRAFIA.md</code> (la tabla y «En qué coincide») y <code>PANEL.md</code></td><td>Qué se corrige y qué queda como límite</td><td>«Revisión» en <code>INFORME.md</code></td></tr>
+    <tr><td>Cierre</td><td><code>INFORME.md</code>: respuesta corta, resultados y límites. La fila de <code>INDICE.md</code></td><td>Apruebas el informe, el commit y la etiqueta de Git</td><td><code>INDICE.md</code>, <code>DECISIONES.md</code> y Git</td></tr>
+  </table>
+  <p>Los scripts y las tablas intermedias están para reproducir y revisar. No hace falta abrirlos salvo que quieras comprobar algo.</p>
+
+  <h2 id="quien">7. Quién escribe qué</h2>
+  <table>
+    <tr><th>Archivo</th><th>Quién</th><th>Cómo</th></tr>
+    <tr><td><code>AGENTS.md</code></td><td>tú</td><td>Corto: solo reglas. Si algo falla, añade una línea</td></tr>
+    <tr><td><code>contexto/PROYECTO.md</code>, <code>PARADIGMA.md</code></td><td>tú</td><td>El asistente propone; tú decides si cambia. Bloqueado en <code>.claude/settings.json</code></td></tr>
+    <tr><td><code>contexto/HIPOTESIS.md</code></td><td>asistente</td><td>Solo con tu visto bueno al texto exacto</td></tr>
+    <tr><td><code>contexto/DECISIONES.md</code></td><td>asistente</td><td>Añade al principio y nunca borra</td></tr>
+    <tr><td><code>datos/</code></td><td>nadie</td><td>Solo se lee. <code>LEEME.md</code> lo escribes tú. Bloqueado en <code>.claude/settings.json</code></td></tr>
+    <tr><td><code>analisis/</code></td><td>asistente</td><td>Un análisis cerrado no se modifica; solo se le añaden <code>BIBLIOGRAFIA.md</code> y <code>PANEL.md</code></td></tr>
+  </table>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches
+    && document.documentElement.dataset.theme !== "light";
+  mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "neutral", securityLevel: "strict" });
+</script>
+</body>
+</html>
