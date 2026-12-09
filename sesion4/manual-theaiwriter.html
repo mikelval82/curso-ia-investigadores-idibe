@@ -101,14 +101,14 @@ td code { white-space: nowrap }
 <div class="pagina">
 <header class="cabecera">
   <h1>Manual de TheAIWriter</h1>
-  <p>Escribe documentos científicos con los PDF de tu Zotero y comprueba que cada cita dice lo que dice el artículo. Versión 0.5.3.</p>
+  <p>Escribe documentos científicos con los PDF de tu Zotero y comprueba que cada cita dice lo que dice el artículo. Versión 0.6.1.</p>
 </header>
 
 <section>
   <h2>Qué hay y cómo se conecta</h2>
-  <p>Claude escribe en tu sesión de Claude Code. El plugin le da acceso a tus artículos y comprueba lo que escribe. Todo queda en la carpeta del documento.</p>
+  <p>Claude escribe en tu sesión de Claude Code (o Codex, si usas Codex). El plugin le da acceso a tus artículos y comprueba lo que escribe. Todo queda en la carpeta del documento.</p>
   <div class="desliza">
-  <svg class="mapa" viewBox="0 0 1000 510" role="img" aria-label="Zotero alimenta el índice de pasajes. Claude Code con el plugin lee el índice y tus archivos, escribe el borrador y deja informes en la carpeta del documento. Con Pandoc se pasa a Word o LibreOffice.">
+  <svg class="mapa" viewBox="0 0 1000 510" role="img" aria-label="Zotero alimenta el índice de pasajes. Claude Code o Codex con el plugin lee el índice y tus archivos, escribe el borrador y deja informes en la carpeta del documento. El paso exportar lo pasa a Word o LibreOffice.">
     <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0L10 5L0 10z"/></marker></defs>
     <rect class="z" x="16" y="104" width="200" height="90"/>
     <text class="t" x="34" y="140">Zotero</text><text x="34" y="164">obras y sus PDF</text><text class="s" x="34" y="184">el plugin solo lo lee</text>
@@ -117,7 +117,7 @@ td code { white-space: nowrap }
     <text class="t" x="34" y="302">Índice de pasajes</text><text x="34" y="326">fragmentos buscables</text><text class="s" x="34" y="346">en tu ordenador</text>
 
     <rect class="grupo c" x="306" y="46" width="256" height="334"/>
-    <text class="t" x="324" y="82">Claude Code + plugin</text>
+    <text class="t" x="324" y="82">Claude Code o Codex</text>
     <rect class="c" x="326" y="104" width="216" height="90"/>
     <text class="t" x="342" y="138">Planifica y escribe</text><text x="342" y="162">busca y lee pasajes</text><text class="s" x="342" y="182">nuevo, escribir, corregir</text>
     <rect class="c" x="326" y="224" width="216" height="132"/>
@@ -136,7 +136,7 @@ td code { white-space: nowrap }
     <path class="l" d="M542 168H614V222H682"/>
     <path class="l" d="M686 248H546"/>
     <path class="l" d="M542 326H682"/>
-    <path class="l" d="M825 380V428"/><text class="s" x="840" y="410">Pandoc</text>
+    <path class="l" d="M825 380V428"/><text class="s" x="840" y="410">exportar</text>
     <rect class="o" x="686" y="432" width="278" height="66"/>
     <text class="t" x="702" y="461">Word o LibreOffice</text><text class="m" x="702" y="484">exportacion/</text>
   </svg>
@@ -153,12 +153,17 @@ td code { white-space: nowrap }
       <div class="sale"><span><code>proyecto.yaml</code>, carpetas y plantillas con preguntas</span></div>
     </div>
     <div class="fila">
+      <div class="entra"><span>Tablas, salidas guardadas y tu decisión</span></div>
+      <div class="paso"><span class="rotulo">/theaiwriter:hallazgos</span><span class="mini">Solo en Resultados: apruebas cada dato con su fuente</span></div>
+      <div class="sale"><span>Hallazgos aprobados o dejados pendientes</span></div>
+    </div>
+    <div class="fila">
       <div class="entra"><span><code>materiales/abstract.md</code> y lo propio del tipo de documento</span></div>
       <div class="paso"><span class="rotulo">/theaiwriter:escribir con pausa</span><span class="mini">Plan, tu visto bueno y borrador</span></div>
       <div class="sale"><span><code>plan.md</code>, <code>documento.md</code>, <code>referencias.bib</code></span></div>
     </div>
     <div class="fila">
-      <div class="entra"><span>El borrador y los PDF de Zotero</span></div>
+      <div class="entra"><span>El borrador, los hallazgos aprobados y los PDF de Zotero</span></div>
       <div class="paso"><span class="rotulo">/theaiwriter:comprobar</span><span class="mini">Citas, literalidad, cifras y apoyo de cada frase</span></div>
       <div class="sale"><span><code>informes/comprobacion.md</code></span></div>
     </div>
@@ -173,25 +178,28 @@ td code { white-space: nowrap }
       <div class="sale"><span><code>informes/revision.md</code></span></div>
     </div>
     <div class="fila">
-      <div class="entra"><span><code>documento.md</code>, <code>referencias.bib</code>, estilo CSL y plantilla</span></div>
-      <div class="paso"><span class="rotulo">Pandoc</span><span class="mini">Fuera del plugin, con una orden de terminal</span></div>
-      <div class="sale"><span><code>exportacion/documento.docx</code> u <code>.odt</code></span></div>
+      <div class="entra"><span><code>documento.md</code>, <code>referencias.bib</code>, estilo CSL y plantilla opcionales</span></div>
+      <div class="paso"><span class="rotulo">/theaiwriter:exportar</span><span class="mini">Con Pandoc, desde el propio plugin</span></div>
+      <div class="sale"><span><code>exportacion/documento.docx</code></span></div>
     </div>
   </div>
-  <p class="nota">En cualquier momento, <code>/theaiwriter:estado</code> dice dónde estás y qué toca, y <code>/theaiwriter:diagnostico</code> comprueba la instalación y la biblioteca.</p>
+  <p class="nota">Los comandos muestran el siguiente paso, por qué toca y qué alternativas tienes. En cualquier momento, <code>/theaiwriter:estado</code> dice dónde estás, <code>/theaiwriter:ayuda</code> resuelve una duda («cómo paso a Word») sin tocar nada y <code>/theaiwriter:diagnostico</code> comprueba la instalación y la biblioteca.</p>
 </section>
 
 <section>
   <h2>Antes de empezar</h2>
   <ul>
-    <li><b>Claude Code</b>, en la aplicación de escritorio o en la terminal, con tu cuenta.</li>
+    <li><b>Claude Code</b> o <b>Codex</b>, en la aplicación de escritorio o en la terminal, con tu cuenta.</li>
     <li><b>Zotero</b> en el mismo ordenador, con los PDF adjuntos a las obras. Las obras sin PDF no se pueden consultar ni comprobar, y los PDF escaneados sin texto tampoco.</li>
     <li><b>uv</b> instalado (es lo que prepara el entorno del plugin).</li>
   </ul>
   <p>Instálalo desde Claude Code:</p>
   <pre><code>/plugin marketplace add mikelval82/TheAiWriter
 /plugin install theaiwriter@theaiwriter</code></pre>
-  <p>Reinicia Claude Code y escribe <code>/theaiwriter:diagnostico</code>. La primera vez que se indexan artículos se descarga el modelo de búsqueda, de unos cientos de MB.</p>
+  <p>En Codex, desde la terminal:</p>
+  <pre><code>codex plugin marketplace add mikelval82/TheAiWriter
+codex plugin add theaiwriter@theaiwriter</code></pre>
+  <p>Reinicia Claude Code y escribe <code>/theaiwriter:diagnostico</code> (en Codex, pide «usa theaiwriter:diagnostico»). La primera vez que se indexan artículos se descarga el modelo de búsqueda, de unos cientos de MB.</p>
 </section>
 
 <section>
@@ -202,15 +210,26 @@ td code { white-space: nowrap }
     <li><span class="num">2</span><div><h3>Rellena los materiales</h3>
       <p>Contesta las preguntas de <code>materiales/abstract.md</code> y añade los archivos de tu tipo de documento (tabla siguiente). <code>/theaiwriter:estado</code> te dice lo que falta.</p></div></li>
     <li><span class="num">3</span><div><h3>Escribe</h3>
-      <p><code>/theaiwriter:escribir con pausa</code> deja el plan en <code>borrador/plan.md</code> y espera. Léelo, pide cambios y contesta «aprobado». Al acabar comprueba el borrador.</p></div></li>
+      <p>En un estudio con resultados propios, usa primero <code>/theaiwriter:hallazgos</code> para revisar los hallazgos. Luego <code>/theaiwriter:escribir con pausa</code> deja el plan en <code>borrador/plan.md</code> y espera. Léelo, pide cambios y contesta «aprobado». Al acabar comprueba el borrador.</p></div></li>
     <li><span class="num">4</span><div><h3>Lee la comprobación y corrige</h3>
       <p>Las comprobaciones sin modelo salen al momento. El juez tarda unos minutos y Claude te avisa en tu siguiente mensaje. Mira las frases <b>tergiversadas</b>, <b>no apoyadas</b> y <b>parciales</b>, y usa <code>/theaiwriter:corregir</code>. Después, <code>/theaiwriter:comprobar</code> vuelve a juzgar las frases cambiadas.</p></div></li>
     <li><span class="num">5</span><div><h3>Revisa por criterios</h3>
       <p><code>/theaiwriter:revisar</code>, o <code>/theaiwriter:revisar PLOS Computational Biology</code> con sus normas en <code>revista/</code>. Si hay ficha de criterios, te la enseña y espera tu «sí».</p></div></li>
     <li><span class="num">6</span><div><h3>Pásalo a Word</h3>
-      <p>Con la orden de la última sección.</p></div></li>
+      <p>Con <code>/theaiwriter:exportar</code>. Para actualizar una copia anterior, <code>/theaiwriter:exportar reemplazar</code>. Los detalles, en la última sección.</p></div></li>
   </ol>
   <p class="gasto"><b>Qué gasta de tu cuenta.</b> La conversación con Claude, sobre todo al escribir. Además, el juez hace una llamada por cada párrafo con citas y el revisor una por revisión. «Comprobar sin juez», <code>estado</code> y el índice no lanzan llamadas aparte.</p>
+  <p class="nota">En una convocatoria hay además órdenes para trabajar sobre las reglas sin tocar el borrador: <code>/theaiwriter:escribir solo ficha</code> para revisarlas, <code>modalidad</code> si las bases fijan máximos distintos, <code>presupuesto</code> si el idioma exigido depende de un importe, y <code>datos</code> para los requisitos condicionales. <code>/theaiwriter:comprobar sin juez</code> enseña la extensión estimada con su página y su cita, y <code>/theaiwriter:corregir coherencia</code> trabaja las observaciones sobre objetivos, cronograma y presupuesto.</p>
+</section>
+
+<section>
+  <h2>Si usas Codex</h2>
+  <p>Los pasos se llaman igual, sin la barra: <code>theaiwriter:nuevo</code>, <code>theaiwriter:escribir</code>… Pídelos por su nombre o con lenguaje normal. Tres diferencias:</p>
+  <ul>
+    <li>El juez y el revisor usan tu cuenta de ChatGPT, así que pueden juzgar distinto que con Claude.</li>
+    <li>Los avisos de que el juez ha terminado llegan cuando usas otra skill, no en cualquier mensaje.</li>
+    <li>Las herramientas que escriben en el documento te piden permiso antes.</li>
+  </ul>
 </section>
 
 <section>
@@ -221,13 +240,39 @@ td code { white-space: nowrap }
     <tbody>
       <tr><td>Colección de Zotero</td><td class="si">sí</td><td class="si">sí</td><td class="si">sí</td><td>Las obras que se pueden citar, con su PDF. Si no eliges ninguna, se usa todo Zotero</td></tr>
       <tr><td><code>materiales/abstract.md</code></td><td class="si">sí</td><td class="si">sí</td><td class="si">sí</td><td>Tus respuestas a las preguntas de la plantilla: tesis, resultado principal, hipótesis…</td></tr>
-      <tr><td><code>resultados/</code></td><td class="no">—</td><td class="si">sí</td><td class="no">—</td><td>Tablas CSV (al menos una), figuras y salidas en Markdown. De aquí salen todas tus cifras</td></tr>
-      <tr><td><code>analisis/</code></td><td class="no">—</td><td class="op">opcional</td><td class="no">—</td><td>El código que produjo los resultados</td></tr>
+      <tr><td>Notas en <code>materiales/</code></td><td class="no">—</td><td class="op">opcional</td><td class="no">—</td><td>Detalles del estudio y decisiones del análisis</td></tr>
+      <tr><td><code>resultados/</code></td><td class="no">—</td><td class="si">sí</td><td class="no">—</td><td>Tablas CSV, figuras y salidas en Markdown o texto. De aquí salen todas tus cifras, salvo que uses las salidas guardadas de un cuaderno</td></tr>
+      <tr><td><code>analisis/</code></td><td class="no">—</td><td class="op">opcional</td><td class="no">—</td><td>Los scripts y cuadernos que produjeron los resultados</td></tr>
       <tr><td><code>materiales/equipo.md</code></td><td class="no">—</td><td class="no">—</td><td class="si">sí</td><td>Personas y papel, resultados previos, recursos, presupuesto y duración. Lo que falte se marca <code>[PENDIENTE]</code>, no se inventa</td></tr>
       <tr><td><code>convocatoria/*.pdf</code></td><td class="no">—</td><td class="no">—</td><td class="si">sí</td><td>Convocatoria, instrucciones de la memoria y plantilla oficiales</td></tr>
       <tr><td><code>revista/*.pdf</code></td><td class="op">opcional</td><td class="op">opcional</td><td class="no">—</td><td>Guía para revisores o normas de autores. Vale una web guardada con Ctrl+P, si el texto se puede seleccionar</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<section>
+  <h2>Cómo aprobar hallazgos de tu estudio</h2>
+  <p>Solo en documentos de tipo Resultados. Sirve para que ninguna cifra llegue al texto sin que tú hayas visto de dónde sale.</p>
+  <ol class="pasos">
+    <li><span class="num">1</span><div><h3>Pon los materiales en su sitio</h3>
+      <p>Las notas en <code>materiales/</code>, las tablas y figuras en <code>resultados/</code>, y los scripts y cuadernos en <code>analisis/</code>.</p></div></li>
+    <li><span class="num">2</span><div><h3>Pide las propuestas</h3>
+      <p><code>/theaiwriter:hallazgos</code>. Comprueba el valor, el grupo y la ubicación de cada una. En un CSV, la fila 1 es el primer registro después de la cabecera. En un cuaderno se cuentan todas las celdas desde 1 y se usan sus salidas guardadas.</p></div></li>
+    <li><span class="num">3</span><div><h3>Decide una a una</h3>
+      <p>Responde «aprobar 1 y 3», «editar 2» o «dejar pendiente 2». Puedes volver con <code>/theaiwriter:hallazgos ver</code> al abrir otra sesión. Si cambia una fuente, verás qué hallazgo vuelve a revisión.</p></div></li>
+    <li><span class="num">4</span><div><h3>Escribe con lo aprobado</h3>
+      <p><code>/theaiwriter:escribir</code>, o <code>/theaiwriter:escribir solo Métodos</code> para avanzar mientras revisas el resto. Aprueba el plan antes de redactar.</p></div></li>
+    <li><span class="num">5</span><div><h3>Comprueba los vínculos</h3>
+      <p><code>/theaiwriter:comprobar sin juez</code> enseña la frase, el grupo y la ubicación del dato. Si la frase cambia, puedes restaurar la aprobada o aprobar la nueva formulación.</p></div></li>
+  </ol>
+  <p class="nota">Si un cuaderno tiene solo una imagen como salida, o todavía no se ha ejecutado, adjunta la tabla o guarda una salida de texto con el valor. Al redactar verás un comentario como <code>&lt;!-- hallazgo:1 --&gt;</code> al final de la línea: ese vínculo es lo que permite comprobarla después de editarla.</p>
+</section>
+
+<section>
+  <h2>Consultar la evidencia de una cita</h2>
+  <p>El informe de comprobación enseña las frases citadas, sus veredictos y los pasajes que señaló el juez, incluidas las citas que da por apoyadas. Cuando el adjunto se puede identificar, el enlace abre en Zotero la primera página del pasaje.</p>
+  <p>Usa <code>/theaiwriter:comprobar evidencia Discusión</code>, o escribe un fragmento de la frase después de «evidencia». Consulta lo guardado sin volver a lanzar el juez; si cambió el texto o la fuente, vuelve a comprobar las citas afectadas.</p>
+  <p>En el mismo informe salen las fuentes marcadas como pendientes y las afirmaciones de Introducción o Discusión que, por su redacción, parecen necesitar una referencia. Decide tú si cada frase describe un resultado propio, expresa tu interpretación o afirma algo sobre la literatura.</p>
 </section>
 
 <section>
@@ -243,10 +288,10 @@ td code { white-space: nowrap }
       <tr><td><code>informes/comprobacion.md</code></td><td>comprobar</td><td>Citas, literalidad, cobertura, cifras, conformidad con la convocatoria y veredicto del juez</td></tr>
       <tr><td><code>informes/revision.md</code></td><td>revisar</td><td>Tres prioridades y, por criterio, nivel (bien, mejorable o flojo), fortalezas, carencias y trabajo</td></tr>
       <tr><td><code>exportacion/documento-zotero.md</code></td><td>si pides «prepara las citas vivas»</td><td>Copia del borrador con las claves de Better BibTeX</td></tr>
-      <tr><td><code>exportacion/documento.docx</code></td><td>Pandoc</td><td>El documento final (u <code>.odt</code>)</td></tr>
+      <tr><td><code>exportacion/documento.docx</code></td><td><code>/theaiwriter:exportar</code>, con Pandoc</td><td>Copia editable para Word</td></tr>
     </tbody>
   </table></div>
-  <p class="nota">En <code>informes/</code> hay también archivos internos que no hace falta abrir: <code>consultas.json</code> (qué leyó Claude), <code>avisos.json</code>, los <code>.json</code> de cada informe y los <code>.log</code>. El índice de pasajes está en <code>Documentos/TheAIWriter/indice</code>.</p>
+  <p class="nota">En <code>informes/hallazgos.sqlite</code> se guardan las propuestas y tus decisiones; se consultan con <code>/theaiwriter:hallazgos ver</code>. Hay también archivos internos que no hace falta abrir: <code>consultas.json</code> (qué leyó Claude), <code>avisos.json</code>, los <code>.json</code> de cada informe y los <code>.log</code>. El índice de pasajes está en <code>Documentos/TheAIWriter/indice</code>.</p>
 </section>
 
 <section>
@@ -257,20 +302,23 @@ td code { white-space: nowrap }
       <tr><td>Citas</td><td>No</td><td>Que la obra exista en Zotero y esté en tus colecciones, y cuáles no has citado</td></tr>
       <tr><td>Citas literales</td><td>No</td><td>Que lo que va entre «» esté palabra por palabra en el PDF (6 palabras o más)</td></tr>
       <tr><td>Frases sin cita</td><td>No</td><td>Las que parecen hablar de una obra y no la citan. Avisa de más y puede saltarse alguna</td></tr>
-      <tr><td>Cifras propias</td><td>No</td><td>En resultados: decimales y porcentajes que no están en tus tablas</td></tr>
+      <tr><td>Hallazgos del estudio</td><td>No</td><td>Coteja las frases vinculadas con lo que aprobaste y señala cifras sin vínculo en la prosa de Resultados, incluidos los enteros</td></tr>
+      <tr><td>Cifras en borradores anteriores</td><td>No</td><td>En proyectos que aún trabajan sin vínculos: decimales y porcentajes que no están en tus tablas</td></tr>
       <tr><td>Convocatoria</td><td>No</td><td>Apartados, orden, extensión estimada y límites de caracteres</td></tr>
-      <tr><td>Apoyo de las citas</td><td>Sí, el juez</td><td>Si cada frase dice lo que dice la obra</td></tr>
+      <tr><td>Apoyo de las citas</td><td>Sí, el juez</td><td>Cuántos pares de frase y obra se han juzgado, cuáles están apoyados y cuántos siguen pendientes</td></tr>
       <tr><td>Revisión por criterios</td><td>Sí, el revisor</td><td>Dónde conviene trabajar más</td></tr>
     </tbody>
   </table></div>
+  <p>La comprobación de hallazgos compara el enunciado con el que aprobaste. El alcance científico de tus afirmaciones y el contenido de tablas y figuras lo revisas tú.</p>
   <p>El juez y el revisor se equivocan a veces. Toma lo que señalan como una lista de cosas que mirar, y decide tú. Los veredictos de frases que no han cambiado no se rehacen.</p>
 </section>
 
 <section>
   <h2>Pasar a Word o LibreOffice</h2>
-  <p>Con <a href="https://pandoc.org/installing.html">Pandoc</a> instalado, desde la carpeta del documento. Cambia <code>estilo.csl</code> por el de tu revista; los que usas en Zotero están en <code>~/Zotero/styles</code>.</p>
-  <pre><code>pandoc borrador/documento.md --citeproc --bibliography borrador/referencias.bib --csl estilo.csl --resource-path borrador -M lang=es -M reference-section-title=Referencias -o exportacion/documento.docx</code></pre>
-  <p>Con una plantilla oficial, añade <code>--reference-doc plantilla.docx</code>. Para citas que se actualizan desde Zotero hace falta Better BibTeX; los pasos están en la <a href="https://github.com/mikelval82/TheAiWriter/blob/master/docs/exportar.md">guía de exportación</a>. Funcionan en LibreOffice con salida <code>.odt</code>; en Word no se han probado.</p>
+  <p>Desde la carpeta del documento, con <a href="https://pandoc.org/installing.html">Pandoc</a> instalado:</p>
+  <pre><code>/theaiwriter:exportar</code></pre>
+  <p>Deja <code>exportacion/documento.docx</code> con su bibliografía. Para actualizar una copia anterior, <code>/theaiwriter:exportar reemplazar</code>. Puedes pedirle un estilo de cita concreto (los que usas en Zotero están en <code>~/Zotero/styles</code>) o una plantilla oficial <code>.docx</code> para que respete sus márgenes y tipografía.</p>
+  <p>Para citas que se actualizan solas desde Zotero hace falta Better BibTeX; los pasos están en la <a href="https://github.com/mikelval82/TheAiWriter/blob/master/docs/exportar.md">guía de exportación</a>. Funcionan en LibreOffice; en Word no se han probado.</p>
 </section>
 
 <section>
@@ -283,6 +331,8 @@ td code { white-space: nowrap }
       <tr><td>El informe dice «desactualizado»</td><td>El borrador ha cambiado. Pasa <code>/theaiwriter:comprobar</code></td></tr>
       <tr><td>Una obra no aparece en las búsquedas</td><td>Mira que tenga el PDF en Zotero y pide <code>/theaiwriter:diagnostico actualiza el índice</code></td></tr>
       <tr><td>Claude dice que una cita está bloqueada</td><td>La clave no existe o está fuera de tus colecciones: añade la obra en Zotero o usa <code>[@?]</code></td></tr>
+      <tr><td>No sabes qué orden toca</td><td><code>/theaiwriter:ayuda</code>: explica los comandos y contesta dudas del manual, sin escribir nada</td></tr>
+      <tr><td>En Codex no aparecen las herramientas</td><td>La primera vez tardan unos minutos. Cierra y abre Codex. Si sigue igual, borra la carpeta <code>.venv</code> dentro de <code>~/.codex/plugins/cache/theaiwriter/theaiwriter/&lt;versión&gt;/</code> y vuelve a abrirlo</td></tr>
       <tr><td>Quieres la última versión</td><td><code>claude plugin marketplace update theaiwriter</code>, luego <code>claude plugin update theaiwriter@theaiwriter</code>, y reinicia Claude Code</td></tr>
     </tbody>
   </table></div>

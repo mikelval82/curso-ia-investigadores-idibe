@@ -2,13 +2,15 @@
 
 **Objetivo.** Llegar al 18 de diciembre con el plugin instalado, los PDF en Zotero y la comprobación en verde.
 
-TheAIWriter es un plugin de Claude Code. Sirve para escribir documentos científicos con los PDF de tu Zotero y comprobar que cada cita dice lo que dice el artículo. El plugin no escribe en Zotero.
+TheAIWriter es un plugin de Claude Code y de Codex. Sirve para escribir documentos científicos con los PDF de tu Zotero y comprobar que cada cita dice lo que dice el artículo. El plugin no escribe en Zotero.
+
+El camino tiene cinco pasos: **nuevo → escribir → comprobar → revisar → exportar**, y cuatro ayudas para cuando te atasques: `estado`, `ayuda`, `corregir` y `diagnostico`.
 
 - Manual: [PDF](manual-theaiwriter.pdf) · [HTML](manual-theaiwriter.html) (descárgalo y ábrelo en el navegador; sin internet se ve con otra letra) · [en GitHub](https://github.com/mikelval82/TheAiWriter/blob/master/docs/manual.md)
 - [Cómo pasar el texto a Word o LibreOffice](https://github.com/mikelval82/TheAiWriter/blob/master/docs/exportar.md)
-- [Repositorio](https://github.com/mikelval82/TheAiWriter). Versión de este manual: 0.5.3, candidata.
+- [Repositorio](https://github.com/mikelval82/TheAiWriter). Versión del plugin y del manual: **0.6.1**.
 
-> **Probado solo en Linux.** Windows y Mac están pendientes. Prueba la instalación con tiempo y, si falla, sigue con la alternativa del final: la entrega es la misma.
+> **Probado sobre todo en Linux.** Windows y Mac están menos rodados. Prueba la instalación con tiempo y, si falla, sigue con la alternativa del final: la entrega es la misma.
 
 ---
 
@@ -99,9 +101,25 @@ La primera vez descarga el modelo de búsqueda y lee tus PDF. Hazlo **antes de c
 | **Citas vivas** | Con Better BibTeX, probadas en LibreOffice. En Word, sin probar |
 | **Licencia** | El código es MIT, pero usa PyMuPDF, que es AGPL |
 
-## Si usas Codex o no puedes instalarlo
+## Si usas Codex
 
-TheAIWriter solo funciona en Claude Code. Trae a clase tu colección y los PDF: harás la misma entrega con tu asistente y comprobarás a mano tres frases contra los artículos. Las instrucciones están en la [guía de la práctica](GUIA_PRACTICA.md#si-usas-codex-o-no-tienes-el-plugin).
+Desde la versión 0.6.0 el plugin también funciona en Codex, con los mismos pasos. Desde la terminal:
+
+```text
+codex plugin marketplace add mikelval82/TheAiWriter
+```
+
+```text
+codex plugin add theaiwriter@theaiwriter
+```
+
+Después se piden por su nombre: «usa theaiwriter:estado». Dos diferencias: el juez y el revisor usan tu cuenta de ChatGPT, así que pueden dar veredictos distintos; y no hay aviso automático cuando terminan, así que pregunta con `theaiwriter:estado`.
+
+**No lo hemos probado en clase.** Si no te funciona, usa la vía sin plugin de abajo: la entrega es la misma.
+
+## Si no puedes instalarlo
+
+Trae a clase tu colección y los PDF: harás la misma entrega con tu asistente y comprobarás a mano tres frases contra los artículos. Las instrucciones están en la [guía de la práctica](GUIA_PRACTICA.md#si-usas-codex-o-no-tienes-el-plugin).
 
 ## Si algo falla
 

@@ -13,7 +13,7 @@ Trabaja con tu pregunta y tu colección de la sesión 2. Los textos en bloque so
 | C | Comprobar | 15 min |
 | D | Radar de convocatorias | 10 min |
 
-**Mientras Claude trabaja, adelanta la parte D.** Si vas con Codex o no has podido instalar el plugin, sigue [la otra vía](#si-usas-codex-o-no-tienes-el-plugin) y vuelve a la parte D: la entrega es la misma.
+**Mientras Claude trabaja, adelanta la parte D.** Si no has podido instalar el plugin, sigue [la otra vía](#si-usas-codex-o-no-tienes-el-plugin) y vuelve a la parte D: la entrega es la misma. En Codex el plugin también se instala, pero no lo hemos probado en clase: si falla, pásate a esa otra vía.
 
 ---
 
@@ -137,6 +137,8 @@ Apunta en [ENTREGA.md](ENTREGA.md) la frase, la página y tu decisión: **la dej
 
 ### 8. Corrige
 
+`corregir` no es un paso del camino: es la ayuda que se usa cuando el informe ha señalado algo.
+
 ```text
 /theaiwriter:corregir
 ```
@@ -147,11 +149,15 @@ Te enseña cada cambio, antes y después. **Acepta solo los que hayas mirado:** 
 /theaiwriter:comprobar sin juez
 ```
 
+«Sin juez» hace las comprobaciones exactas, que no gastan de tu plan.
+
 ✔ No quedan claves inventadas y tienes tres frases decididas por ti.
+
+**Si te pierdes en cualquier momento:** `/theaiwriter:estado` dice en qué punto estás y qué toca; `/theaiwriter:ayuda` explica los comandos sin tocar nada.
 
 ### 9. Tu declaración
 
-Adapta este ejemplo a lo que de verdad has hecho:
+Adapta este ejemplo a lo que de verdad has hecho. La versión de hoy es **TheAIWriter 0.6.1**:
 
 ```
 Usé [herramienta y versión] para redactar un primer borrador y comprobar las
@@ -159,6 +165,14 @@ citas. Revisé el texto y respondo de su contenido.
 ```
 
 Antes de usarla en una revista, mira sus normas.
+
+### 10. Opcional: pásalo a Word
+
+```text
+/theaiwriter:exportar
+```
+
+Deja `exportacion/documento.docx` con su bibliografía. No hace falta para la entrega.
 
 ---
 
@@ -178,7 +192,7 @@ Opcional, en casa y con permiso de la universidad: [el correo, solo borradores](
 
 ## Si usas Codex o no tienes el plugin
 
-Los mismos pasos, con tu asistente y comprobando a mano. Sustituye a las partes A, B y C.
+En Codex el plugin se instala igual (lo explica la [preparación previa](INSTALAR_THEAIWRITER.md#si-usas-codex)) y los pasos son los mismos, pero no está probado en clase. Si falla, o si no has podido instalarlo en ningún sitio, haz esto: los mismos pasos con tu asistente, comprobando a mano. Sustituye a las partes A, B y C.
 
 **1. Prepara.** Crea la carpeta `mi-introduccion` y, dentro, `pdfs` con **entre tres y seis** artículos de tu colección. En Zotero: clic derecho sobre el PDF y **Mostrar archivo**; cópialo, no lo muevas. Escribe `resumen.md` con las cuatro respuestas del paso 3.
 
@@ -242,6 +256,7 @@ Completa [ENTREGA.md](ENTREGA.md):
 | Síntoma | Qué hacer |
 |---|---|
 | No aparecen las órdenes `/theaiwriter:` | Cierra Claude del todo y ábrelo. Si sigue igual, usa la otra vía |
+| No sé por dónde voy | `/theaiwriter:estado`, y `/theaiwriter:ayuda` si no entiendes lo que pide |
 | Dice que la carpeta ya es un documento | Ya hiciste el paso 2: sigue con `/theaiwriter:estado` |
 | Dice que el resumen está vacío | Escribe debajo de cada pregunta, no dentro de `<!-- -->`, y guarda |
 | Casi no encuentra obras | Faltan PDF en Zotero. Añádelos y pide `/theaiwriter:diagnostico actualiza el índice` |
