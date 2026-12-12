@@ -180,7 +180,7 @@ Deja `exportacion/documento.docx` con su bibliografía. No hace falta para la en
 
 Sigue la [ficha del radar](ficha-radar.md), en su **propia carpeta** (`radar-convocatorias`) y en **otra conversación**.
 
-1. Instala la skill `radar-convocatorias@hero` y escribe tu `perfil.md`.
+1. Instala la skill `radar-convocatorias@hero`, abre la carpeta `radar-convocatorias` del ZIP y rellena su `perfil.md`.
 2. Pide «Busca convocatorias para mi perfil.md». Cuando termine, abre **dos plazos** en la página oficial y lee las **descartadas**.
 3. Crea la tarea semanal y ejecútala una vez. Si no da tiempo, en casa.
 
@@ -238,7 +238,7 @@ página, el pasaje literal y el motivo. No cambies ningún archivo.
 
 Aquí no hay programa que confirme que las citas existen ni que los pasajes son literales: por eso **busca tú cada pasaje literal en el PDF**, al menos en tus tres frases. Sigue el paso 7 desde «Abre el PDF», corrige el texto a mano y escribe tu declaración (paso 9).
 
-**5. El radar.** En Codex no se instala el plugin: descarga [hero-skills](https://github.com/mikelval82/hero-skills) (botón **Code › Download ZIP**), copia `plugins/radar-convocatorias/skills/radar-convocatorias/SKILL.md` en tu carpeta `radar-convocatorias`, escribe tu `perfil.md` como en la [ficha](ficha-radar.md) y pide: «Lee SKILL.md y aplícalo con mi perfil.md». Su [documentación](https://learn.chatgpt.com/docs/automations) (22/11/2026) dice que admite tareas programadas y que, si usan archivos locales, la app y el ordenador tienen que estar encendidos. **No lo hemos probado:** si no te funciona, entrega la ejecución a mano.
+**5. El radar.** En Codex no se instala el plugin: descarga [hero-skills](https://github.com/mikelval82/hero-skills) (botón **Code › Download ZIP**), copia `plugins/radar-convocatorias/skills/radar-convocatorias/SKILL.md` en la carpeta `radar-convocatorias` del ZIP, rellena su `perfil.md` como dice la [ficha](ficha-radar.md) y pide: «Lee SKILL.md y aplícalo con mi perfil.md». Su [documentación](https://learn.chatgpt.com/docs/automations) (22/11/2026) dice que admite tareas programadas y que, si usan archivos locales, la app y el ordenador tienen que estar encendidos. **No lo hemos probado:** si no te funciona, entrega la ejecución a mano.
 
 ---
 

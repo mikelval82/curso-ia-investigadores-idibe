@@ -18,7 +18,7 @@ Cada semana (por ejemplo, los lunes a las 9:00), Claude:
 ## Antes de empezar
 
 - [ ] La app de Claude, pestaña **Code**.
-- [ ] Una carpeta vacía llamada `radar-convocatorias`, abierta en Claude. Ahí se guardan tu perfil y la tabla. **Sin la tabla, Claude no puede saber qué es nuevo:** cada ejecución empieza de cero.
+- [ ] La carpeta `radar-convocatorias` que viene en el ZIP de la sesión 4, abierta en Claude. Ahí se guardan tu perfil y la tabla. **Sin la tabla, Claude no puede saber qué es nuevo:** cada ejecución empieza de cero.
 - [ ] Tu perfil: línea de investigación, palabras clave en español e inglés, puesto y fecha de defensa de la tesis.
 
 La tarea se ejecuta con la app abierta y el ordenador encendido. No escribas ideas sin publicar ni datos de otras personas.
@@ -45,19 +45,11 @@ Antes de usarla, léela: son las instrucciones que Claude va a seguir. Está en 
 
 ## Paso 2 · Tu perfil
 
-En la carpeta `radar-convocatorias`, crea `perfil.md` con este texto y cambia lo que va entre `[corchetes]`:
+La carpeta ya trae [`perfil.md`](radar-convocatorias/perfil.md). Ábrelo, cambia lo que va entre `[corchetes]` y guárdalo. Los ejemplos son del caso de AlphaFold del curso: pon los tuyos.
 
-```
-# Mi perfil para el radar de convocatorias
+Si no ves cómo editarlo, dicta tus respuestas a Claude y pídele que las guarde en `perfil.md` **sin cambiar nada más**.
 
-- Línea: [p. ej. resistencia a antibióticos]
-- Palabras clave: [español e inglés]
-- Puesto y entidad: [p. ej. doctor contratado, IP emergente, IDiBE-UMH]
-- Defensa de la tesis: [mes y año]
-- Horizonte: abiertas o que abran en los próximos 4 meses
-- Importe mínimo: 10.000 €
-- Fuentes propias: [webs de tu campo, si las hay]
-```
+El **importe mínimo** es lo que te daría la convocatoria si la consigues: el radar descarta las que dan menos.
 
 La skill ya revisa el SGI de la UMH, la AEI, el ISCIII, la Generalitat, la BDNS, "la Caixa" y la Comisión Europea. En «Fuentes propias» van solo las que añadas tú.
 
