@@ -136,6 +136,24 @@ sequenceDiagram
     ├── REVISION.md                fase 5 · revisor
     ├── PANEL.md                   fase 5 · panel (si se usa)
     └── INFORME.md                 cierre · todo enlazado</pre>
+  <p>Hay tres clases de archivos: los que <strong>lees tú</strong> para decidir, los que sirven para <strong>reproducir</strong> el análisis y los que usan los ayudantes para <strong>pasarse información</strong>, porque los subagentes no ven la conversación.</p>
+  <table>
+    <tr><th>Archivo</th><th>Qué es</th><th>Quién lo escribe</th><th>Para quién</th></tr>
+    <tr><td><code>INDICE.md</code></td><td>Lista de todos los análisis, con su estado, su resultado en una línea y de cuál deriva cada uno</td><td><span class="tag t-skill">asistente</span> al abrir y cerrar cada análisis</td><td>Para ti y para el asistente al empezar el día: dónde estás y qué sigue</td></tr>
+    <tr><td><code>comun/</code></td><td>Funciones que usan varios análisis, como la carga de datos</td><td><span class="tag t-skill">asistente</span></td><td>Para los scripts, que lo importan. No hace falta abrirlo</td></tr>
+    <tr><td><code>PIZARRA.md</code></td><td>El cuaderno del análisis: ficha, plan aprobado, qué se hizo en cada fase, dudas, tus respuestas e ideas para otros análisis</td><td><span class="tag t-skill">asistente</span>; <span class="tag t-agent">explorador</span> añade sus dudas; <span class="tag t-human">tú</span> apruebas y respondes</td><td>Para ti y para los subagentes: es lo único por lo que saben qué se ha decidido</td></tr>
+    <tr><td><code>BIBLIOGRAFIA.md</code></td><td>Cómo midieron otros lo mismo, o dónde cae tu resultado frente a lo publicado. Solo obras de tu Zotero, con su pasaje</td><td><span class="tag t-agent">bibliografo</span>, si lo pides</td><td>Para ti, al fijar el plan o al cerrar. También lo lee el panel</td></tr>
+    <tr><td><code>00_exploracion.py</code></td><td>El código que revisa los datos</td><td><span class="tag t-agent">explorador</span></td><td>Para reproducir la exploración</td></tr>
+    <tr><td><code>EXPLORACION.md</code></td><td>Informe de cómo son los datos: filas, valores raros, faltantes, problemas y preguntas, con figuras</td><td><span class="tag t-agent">explorador</span></td><td>Para ti (sobre todo los problemas y las preguntas) y para los análisis que usen los mismos datos, que lo enlazan en vez de repetirlo</td></tr>
+    <tr><td><code>01_preprocesado.py</code></td><td>Tus decisiones de qué filas se excluyen o transforman, pasadas a código</td><td><span class="tag t-skill">asistente</span>, con lo que decides tú</td><td>Para reproducir y para el revisor</td></tr>
+    <tr><td><code>02_analisis.py</code></td><td>La prueba del plan: efecto, intervalo de confianza y n</td><td><span class="tag t-skill">asistente</span></td><td>Para reproducir y para el revisor</td></tr>
+    <tr><td><code>03_figuras.py</code></td><td>El código que dibuja las figuras finales</td><td><span class="tag t-skill">asistente</span></td><td>Para reproducir y para el revisor</td></tr>
+    <tr><td><code>figuras/</code></td><td>Las figuras, en PNG y PDF. Se guardan en Git</td><td>los scripts</td><td>Para ti y para el informe</td></tr>
+    <tr><td><code>tablas/</code></td><td>Las tablas de datos y resultados. No van a Git porque pueden contener tus datos: se regeneran con los scripts</td><td>los scripts</td><td>Para los scripts y el revisor; tú, solo la tabla principal</td></tr>
+    <tr><td><code>REVISION.md</code></td><td>Los errores encontrados por alguien que no participó, de crítico a menor, con la prueba de cada uno</td><td><span class="tag t-agent">revisor</span></td><td>Para ti, para decidir qué se corrige. También lo lee el panel</td></tr>
+    <tr><td><code>PANEL.md</code></td><td>Tres revisores que discuten tu conclusión y qué parte resiste</td><td><span class="tag t-agent">panel-revisores</span>, si lo pides</td><td>Para ti, antes de dar la conclusión por buena</td></tr>
+    <tr><td><code>INFORME.md</code></td><td>El resultado: respuesta corta, qué se hizo, cifras, límites y cómo reproducirlo</td><td><span class="tag t-skill">asistente</span> al cierre; <span class="tag t-human">tú</span> lo apruebas</td><td>Para ti y para quien necesite el resultado (tu grupo o tú dentro de un año). Si solo lees un archivo, que sea este</td></tr>
+  </table>
 
   <h2 id="derivar">5. Derivar sin perderse</h2>
   <p>Si un resultado te lleva a afinar la hipótesis o a probar otra, no se toca el análisis cerrado: se abre uno nuevo que deriva de él. Cada uno queda en <code>INDICE.md</code> con su estado, y cada cierre se guarda con una etiqueta de Git.</p>
