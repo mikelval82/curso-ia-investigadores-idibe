@@ -11,7 +11,7 @@ Análisis piloto del 25/11/2026 para rehacer las diapositivas 6 a 11 de la sesi�
 
 ## Método
 
-`codigo/medir_bolsillos.py`. Bolsillo: residuos con algún átomo pesado a menos de 6 Å del ligando en la estructura experimental, en la cadena con más residuos de bolsillo. Se alinean las secuencias del PDB y del modelo, se superponen los Cα del bolsillo y se mide la RMSD de Cα y de todos los átomos pesados comunes. `codigo/resumir.py` hace la tabla y la figura.
+`analisis/medir_bolsillos.py`. Bolsillo: residuos con algún átomo pesado a menos de 6 Å del ligando en la estructura experimental, en la cadena con más residuos de bolsillo. Se alinean las secuencias del PDB y del modelo, se superponen los Cα del bolsillo y se mide la RMSD de Cα y de todos los átomos pesados comunes. `analisis/resumir.py` hace la tabla y la figura.
 
 ## Resultado
 
@@ -25,7 +25,7 @@ Análisis piloto del 25/11/2026 para rehacer las diapositivas 6 a 11 de la sesi�
 
 ## Paso 2: el docking (25/11/2026)
 
-`codigo/docking.py`. Muestra de 90 complejos (una entrada por proteína, repartida en cuatro
+`analisis/docking.py`. Muestra de 90 complejos (una entrada por proteína, repartida en cuatro
 tramos de pLDDT). Cada ligando se acopla **dos veces** con AutoDock Vina 1.2.7: sobre el
 modelo de AlphaFold superpuesto por los Cα del bolsillo, y sobre la estructura experimental
 como control. Misma caja y mismo ligando en ambos. El control dice qué casos sabe resolver

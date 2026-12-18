@@ -2,7 +2,7 @@
 
 Dos tablas del análisis del curso sobre AlphaFold. Son el resultado ya calculado: no hay que
 volver a ejecutar nada, y no se modifican. Las copias originales están en
-`caso-alphafold/analisis/resultados/` del repositorio del curso.
+`caso-alphafold/resultados/` del repositorio del curso.
 
 **La pregunta:** ¿la confianza de AlphaFold en el bolsillo avisa de si el docking va a funcionar?
 
@@ -77,5 +77,5 @@ experimental. La segunda es el control: dice qué casos sabe resolver el program
 - Los modelos de AlphaFold DB son de 2025 y pudieron usar como plantilla estructuras del PDB
   posteriores a 2021: si acaso, los bolsillos se parecerían más de lo debido.
 
-El método completo y los límites están en `caso-alphafold/analisis/LEEME.md` del repositorio
+El método completo y los límites están en `caso-alphafold/materiales/ANALISIS_LEEME.md` del repositorio
 del curso. Cita a Buttenschoen et al. (2024) si usas estos datos.

@@ -1,0 +1,44 @@
+clave,valor,fuente
+bolsillos_entradas_de_partida,428,bolsillos.csv
+bolsillos_analizados,374,"bolsillos.csv, estado ok e identidad >= 0,9"
+bolsillos_proteinas_distintas,339,bolsillos.csv
+bolsillos_descartados,54,bolsillos.csv
+spearman_plddt_rmsd_bolsillo,-0.5558,bolsillos.csv
+spearman_plddt_rmsd_bolsillo_p,1.05e-31,bolsillos.csv
+plddt_bolsillo_minimo,73.355,bolsillos.csv
+confianza_alta_90_n,316,bolsillos.csv
+confianza_alta_90_rmsd_mediana,0.9499,bolsillos.csv
+confianza_alta_90_frac_bajo_1A,0.5759,bolsillos.csv
+confianza_alta_90_frac_bajo_2A,0.9241,bolsillos.csv
+confianza_media_70_90_n,58,bolsillos.csv
+confianza_media_70_90_rmsd_mediana,1.6418,bolsillos.csv
+confianza_media_70_90_frac_bajo_1A,0.1207,bolsillos.csv
+confianza_media_70_90_frac_bajo_2A,0.6724,bolsillos.csv
+confianza_alta_n_rmsd_2A_o_mas,24,bolsillos.csv
+docking_n,90,docking_caja_ajustada.csv
+docking_acierto_experimental,0.7222,docking_caja_ajustada.csv
+docking_acierto_alphafold,0.1667,docking_caja_ajustada.csv
+docking_resueltos_n,65,docking_caja_ajustada.csv
+docking_resueltos_acierto_alphafold,0.2154,docking_caja_ajustada.csv
+docking_resueltos_rmsd_mediana_exp,0.6865,docking_caja_ajustada.csv
+docking_resueltos_rmsd_mediana_af,4.6688,docking_caja_ajustada.csv
+docking_bolsillo_bueno_n,21,docking_caja_ajustada.csv
+docking_bolsillo_bueno_aciertos,8,docking_caja_ajustada.csv
+docking_bolsillo_bueno_frac,0.381,docking_caja_ajustada.csv
+docking_con_metal_n,15,docking_caja_ajustada.csv
+docking_con_metal_acierto_alphafold,0.2,docking_caja_ajustada.csv
+docking_sin_metal_n,75,docking_caja_ajustada.csv
+docking_sin_metal_acierto_alphafold,0.16,docking_caja_ajustada.csv
+spearman_plddt_error_pose,-0.1951,"docking_caja_ajustada.csv, los que Vina resuelve"
+spearman_plddt_error_pose_p,0.1194,"docking_caja_ajustada.csv, los que Vina resuelve"
+spearman_rmsd_bolsillo_error_pose,0.2323,"docking_caja_ajustada.csv, los que Vina resuelve"
+spearman_rmsd_bolsillo_error_pose_p,0.0626,"docking_caja_ajustada.csv, los que Vina resuelve"
+caja_comunes_n,83,docking_caja_grande.csv + docking_caja_ajustada.csv
+caja_grande_acierto_experimental,0.6747,los dos docking_caja_*.csv
+caja_grande_acierto_alphafold,0.1205,los dos docking_caja_*.csv
+caja_grande_rmsd_mediana_af,7.9603,los dos docking_caja_*.csv
+caja_ajustada_acierto_experimental,0.7349,los dos docking_caja_*.csv
+caja_ajustada_acierto_alphafold,0.1687,los dos docking_caja_*.csv
+caja_ajustada_rmsd_mediana_af,4.8589,los dos docking_caja_*.csv
+caja_cambian_a_acierto,5,los dos docking_caja_*.csv
+caja_cambian_a_fallo,1,los dos docking_caja_*.csv

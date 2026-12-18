@@ -16,15 +16,23 @@ docking va a funcionar?**
 
 ## Qué hay aquí
 
+La carpeta sigue la estructura de un documento de resultados de TheAIWriter, la misma que
+crea `/theaiwriter:nuevo`:
+
 | Carpeta | Qué contiene |
 |---|---|
-| `analisis/codigo/` | los scripts que hicieron el análisis |
-| `analisis/resultados/` | las tablas y figuras: una fila por complejo |
-| `analisis/LEEME.md` | método, resultados y límites, en corto |
-| `analisis/EXPLICACION.md` | el caso explicado desde cero, sin dar por sabida la biología |
-| `documento/` | el plan, el borrador y la bibliografía que escribió TheAIWriter |
-| `documento/informes/pasada-1-0858/` | la primera comprobación, **transcrita** (ver su PROCEDENCIA.md) |
-| `documento/informes/pasada-2-0912/` | la segunda comprobación y la revisión, archivos originales |
+| `proyecto.yaml` | el tipo de documento (resultados), el título y la colección de Zotero |
+| `materiales/abstract.md` | las respuestas a las cuatro preguntas del abstract |
+| `materiales/ANALISIS_LEEME.md` | método, resultados y límites, en corto |
+| `materiales/ANALISIS_EXPLICACION.md` | el caso explicado desde cero, sin dar por sabida la biología |
+| `analisis/` | los scripts que hicieron el análisis |
+| `resultados/` | las tablas y figuras: una fila por complejo, y `cifras_del_texto.csv` con cada cifra del texto y su origen |
+| `borrador/` | el plan, el borrador y la bibliografía que escribió TheAIWriter |
+| `informes/pasada-1-0858/` | la primera comprobación, **transcrita** (ver su PROCEDENCIA.md) |
+| `informes/pasada-2-0912/` | la segunda comprobación y la revisión, archivos originales |
+
+TheAIWriter guarda un solo informe en `informes/`; aquí hay dos carpetas porque se conservan las
+dos pasadas.
 
 ## Las dos pasadas
 
@@ -41,9 +49,9 @@ comparación que pertenece a este documento, no a su artículo.
 
 Las cifras absolutas no son comparables con la literatura: la preparación del receptor aquí es
 básica. Lo que sí aguanta es la dirección, porque cada ligando se acopló también sobre la
-estructura experimental como control. Está detallado en `analisis/LEEME.md`, apartado
+estructura experimental como control. Está detallado en `materiales/ANALISIS_LEEME.md`, apartado
 «Límites», y conviene leerlo antes de citar cualquier número de aquí.
 
 Hay además un error propio, encontrado al escribir el documento y corregido el 26/11/2026: las
 notas describían una correlación con un alcance que el código no calculaba. Se cuenta entero en
-`analisis/EXPLICACION.md`, apartado 8.
+`materiales/ANALISIS_EXPLICACION.md`, apartado 8.
