@@ -157,7 +157,7 @@ Te enseña cada cambio, antes y después. **Acepta solo los que hayas mirado:** 
 
 ### 9. Tu declaración
 
-Adapta este ejemplo a lo que de verdad has hecho. La versión de hoy es **TheAIWriter 0.6.1**:
+Adapta este ejemplo a lo que de verdad has hecho. La versión de hoy es **TheAIWriter 0.6.14**:
 
 ```
 Usé [herramienta y versión] para redactar un primer borrador y comprobar las

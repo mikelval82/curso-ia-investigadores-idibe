@@ -8,7 +8,7 @@ El camino tiene cinco pasos: **nuevo → escribir → comprobar → revisar → 
 
 - Manual: [PDF](manual-theaiwriter.pdf) · [HTML](manual-theaiwriter.html) (descárgalo y ábrelo en el navegador; sin internet se ve con otra letra) · [en GitHub](https://github.com/mikelval82/TheAiWriter/blob/master/docs/manual.md)
 - [Cómo pasar el texto a Word o LibreOffice](https://github.com/mikelval82/TheAiWriter/blob/master/docs/exportar.md)
-- [Repositorio](https://github.com/mikelval82/TheAiWriter). Versión del plugin y del manual: **0.6.1**.
+- [Repositorio](https://github.com/mikelval82/TheAiWriter). Versión del plugin y del manual: **0.6.14** (17/12/2026).
 
 > **Probado sobre todo en Linux.** Windows y Mac están menos rodados. Prueba la instalación con tiempo y, si falla, sigue con la alternativa del final: la entrega es la misma.
 
@@ -58,6 +58,8 @@ claude plugin marketplace add mikelval82/TheAiWriter
 claude plugin install theaiwriter@theaiwriter
 ```
 
+**Si ya lo tenías instalado**, actualízalo a la última versión con `/plugin marketplace update theaiwriter` y reinicia la sesión.
+
 Aprovecha para instalar también el radar de convocatorias, que usarás en la parte D de la práctica:
 
 ```text
@@ -80,7 +82,7 @@ Cierra Claude del todo y vuelve a abrirlo.
 
 ## 4. Prepara el índice en casa
 
-La primera vez descarga el modelo de búsqueda y lee tus PDF. Hazlo **antes de clase**, con buena conexión:
+La primera vez descarga el Python que usa el plugin y el modelo de búsqueda, y lee tus PDF. Tarda unos minutos. Hazlo **antes de clase**, con buena conexión:
 
 ```text
 /theaiwriter:diagnostico actualiza el índice
